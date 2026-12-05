@@ -103,6 +103,60 @@ section{padding-block:clamp(52px,6vw,68px)}
  .btn,.skill-card,.copy-btn{transition:none}
 }
 
+
+/* Decorative motion layer — CSS only; no text, data, sections or layout changed */
+.hero-visual{isolation:isolate;overflow:hidden}
+.hero-visual:after{
+ content:"";position:absolute;z-index:-1;right:-34px;top:18px;width:180px;height:180px;opacity:.16;pointer-events:none;
+ background:
+ radial-gradient(circle at 50% 50%,var(--gold) 0 2px,transparent 3px),
+ radial-gradient(circle at 12% 18%,var(--gold) 0 2px,transparent 3px),
+ radial-gradient(circle at 85% 28%,var(--gold) 0 2px,transparent 3px),
+ radial-gradient(circle at 25% 82%,var(--gold) 0 2px,transparent 3px),
+ linear-gradient(35deg,transparent 49.5%,var(--gold) 50%,transparent 50.5%),
+ linear-gradient(145deg,transparent 49.5%,var(--gold) 50%,transparent 50.5%);
+ border:1px solid var(--line);transform:rotate(18deg);animation:orbit-mark 22s linear infinite
+}
+.hero-visual:before{
+ content:"";position:absolute;z-index:-1;right:32px;top:83px;width:78px;height:78px;border:1px solid var(--line);
+ transform:rotate(45deg);animation:orbit-mark 18s linear infinite reverse;pointer-events:none
+}
+.visual-icon i{animation:icon-breathe 4s ease-in-out infinite}
+.hero-badge{position:relative;overflow:hidden}
+.hero-badge:after{
+ content:"";position:absolute;top:-30%;bottom:-30%;left:-55%;width:28%;
+ background:linear-gradient(90deg,transparent,rgba(197,178,122,.18),transparent);
+ transform:skewX(-22deg);animation:badge-sheen 7s ease-in-out infinite
+}
+.skill-card{will-change:transform}
+.skill-card>i{transition:transform .28s ease,color .28s ease}
+.skill-card:hover>i{transform:translateY(-3px) scale(1.06);color:var(--text)}
+.kpi strong{display:inline-block;transition:transform .25s ease}
+.kpi:hover strong{transform:translateY(-2px)}
+.panel{position:relative;overflow:hidden}
+.panel:after{
+ content:"";position:absolute;left:0;top:0;width:0;height:2px;background:var(--gold);opacity:.65;
+ transition:width .45s ease
+}
+.panel:hover:after{width:100%}
+.editor{position:relative}
+.editor:after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:.28;pointer-events:none}
+.project-tags span{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.project-tags span:hover{transform:translateY(-2px)}
+.contact-card i{transition:transform .25s ease}
+.contact-card:hover i{transform:translateY(-2px)}
+@keyframes orbit-mark{from{rotate:0deg}to{rotate:360deg}}
+@keyframes icon-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes badge-sheen{0%,65%{left:-55%}100%{left:140%}}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual:before,.hero-visual:after,.visual-icon i,.hero-badge:after{animation:none!important}
+ .skill-card>i,.kpi strong,.panel:after,.project-tags span,.contact-card i{transition:none!important}
+}
+@media(max-width:560px){
+ .hero-visual:after{right:-55px;top:10px;opacity:.12}
+ .hero-visual:before{right:12px;top:65px}
+}
+
 </style>
 </head>
 <body>
